@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .sidebar {
+            transition: transform 0.3s ease;
+        }
+        .sidebar-hidden {
+            transform: translateX(-100%);
+        }
+        .course-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #00ff87, #8b5cf6);
+        }
+        .neon-shadow {
+            box-shadow: 0 0 15px rgba(0, 255, 135, 0.6);
+        }
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-poppins">
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar fixed top-0 left-0 h-full w-64 bg-gray-800 p-6 transition-transform duration-300 md:translate-x-0 sidebar-hidden">
+        <div class="flex items-center mb-8">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40&q=80" alt="Logo CursosVibe Sidebar" class="logo-img mr-2">
+            <h2 class="text-2xl font-bold text-lime-400">CursosVibe</h2>
+        </div>
+        <nav>
+            <ul class="space-y-4">
+                <li><a href="#home" class="text-lg hover:text-lime-400 transition-colors duration-200">Bienvenida</a></li>
+                <li>
+                    <div class="relative dropdown">
+                        <button class="text-lg hover:text-lime-400 focus:outline-none transition-colors duration-200">Explorar</button>
+                        <div class="dropdown-menu hidden bg-gray-700 text-white mt-2 rounded-md shadow-lg w-full">
+                            <a href="#coding" class="block px-4 py-2 hover:bg-lime-500 hover:text-gray-900 transition-colors duration-200">Cursos de Código</a>
+                            <a href="#creative" class="block px-4 py-2 hover:bg-lime-500 hover:text-gray-900 transition-colors duration-200">Creatividad</a>
+                            <a href="#strategy" class="block px-4 py-2 hover:bg-lime-500 hover:text-gray-900 transition-colors duration-200">Estrategia Digital</a>
+                            <a href="#management" class="block px-4 py-2 hover:bg-lime-500 hover:text-gray-900 transition-colors duration-200">Gestión</a>
+                        </div>
+                    </div>
+                </li>
+                <li><a href="#mission" class="text-lg hover:text-lime-400 transition-colors duration-200">Nuestra Misión</a></li>
+                <li><a href="#support" class="text-lg hover:text-lime-400 transition-colors duration-200">Soporte</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Top Navbar -->
+    <nav class="bg-gray-800 text-white p-4 sticky top-0 z-20 neon-shadow">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <button id="toggle-sidebar" class="md:hidden text-lime-400 focus:outline-none mr-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=40&h=40&q=80" alt="Logo CursosVibe Navbar" class="logo-img mr-2">
+                <h1 class="text-3xl font-bold text-lime-400">CursosVibe</h1>
+            </div>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#home" class="hover:text-lime-400 transition-colors duration-200">Home</a>
+                <div class="relative dropdown">
+                    <button class="hover:text-lime-400 focus:outline-none font-semibold transition-colors duration-200">Aprende</button>
+                    <div class="dropdown-menu hidden absolute bg-gray-700 text-white mt-2 rounded-lg shadow-xl w-56 border border-gray-600">
+                        <a href="#tech" class="block px-4 py-3 hover:bg-lime-500 hover:text-gray-900 transition-colors duration-200">Tecnología</a>
+                        <a href="#design" class="block px-4 py-3 hover:bg-lime-500 hover:text-gray-900 transition-colors duration-200">Diseño Gráfico</a>
+                        <a href="#marketing" class="block px-4 py-3 hover:bg-lime-500 hover:text-gray-900 transition-colors duration-200">Publicidad</a>
+                        <a href="#business" class="block px-4 py-3 hover:bg-lime-500 hover:text-gray-900 transition-colors duration-200">Emprendimiento</a>
+                    </div>
+                </div>
+                <a href="#about" class="hover:text-lime-400 transition-colors duration-200">Nosotros</a>
+                <a href="#contact" class="hover:text-lime-400 transition-colors duration-200">Contáctanos</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-24">
+        <div class="container mx-auto text-center px-4">
+            <h2 class="text-5xl font-bold mb-6 animate-fade-in">Impulsa Tu Futuro con Nuestros Cursos</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Descubre cursos diseñados para transformar tu carrera con las habilidades más demandadas del momento.</p>
+            <a href="#courses" class="bg-purple-500 text-white px-8 py-4 rounded-full font-semibold hover:bg-purple-600 transition-all duration-300 shadow-md neon-shadow">Explora Ahora</a>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 text-lime-400">Cursos Populares</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Course Card 1 -->
+                <div class="course-card bg-gray-700 rounded-xl overflow-hidden neon-shadow">
+                    <img src="https://images.unsplash.com/photo-1516321310768-4d9a6a08b587?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200&q=80" alt="Curso de Programación en Python" class="w-full h-56 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-white">Programación en Python</h3>
+                        <p class="text-gray-300 mb-4">Domina Python desde cero y crea proyectos reales con uno de los lenguajes más versátiles.</p>
+                        <a href="#" class="text-lime-400 hover:text-lime-500 font-semibold transition-colors duration-200">Ver Curso</a>
+                    </div>
+                </div>
+                <!-- Course Card 2 -->
+                <div class="course-card bg-gray-700 rounded-xl overflow-hidden neon-shadow">
+                    <img src="https://images.unsplash.com/photo-1617043986176-8b4b6890b4cc?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200&q=80" alt="Curso de Diseño UX/UI" class="w-full h-56 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-white">Diseño UX/UI</h3>
+                        <p class="text-gray-300 mb-4">Crea interfaces atractivas y funcionales con herramientas modernas como Figma.</p>
+                        <a href="#" class="text-lime-400 hover:text-lime-500 font-semibold transition-colors duration-200">Ver Curso</a>
+                    </div>
+                </div>
+                <!-- Course Card 3 -->
+                <div class="course-card bg-gray-700 rounded-xl overflow-hidden neon-shadow">
+                    <img src="https://images.unsplash.com/photo-1551288049-b1f3a0b7d2b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200&q=80" alt="Curso de Marketing Digital" class="w-full h-56 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-3 text-white">Marketing Digital</h3>
+                        <p class="text-gray-300 mb-4">Aprende SEO, SEM y estrategias de redes sociales para destacar en el mundo digital.</p>
+                        <a href="#" class="text-lime-400 hover:text-lime-500 font-semibold transition-colors duration-200">Ver Curso</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-900">
+        <div class="container mx-auto text-center px-4">
+            <h2 class="text-4xl font-bold mb-6 text-lime-400">¿Quiénes Somos?</h2>
+            <p class="text-lg max-w-3xl mx-auto text-gray-300">En CursosVibe, creemos en el poder del aprendizaje para transformar vidas. Ofrecemos cursos diseñados por expertos para que adquieras habilidades prácticas y relevantes en el mercado actual.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-800">
+        <div class="container mx-auto text-center px-4">
+            <h2 class="text-4xl font-bold mb-6 text-lime-400">Contáctanos</h2>
+            <p class="text-lg mb-8 text-gray-300">¿Listo para empezar? Déjanos un mensaje y te responderemos pronto.</p>
+            <div class="max-w-lg mx-auto space-y-4">
+                <input type="text" placeholder="Nombre" class="w-full p-4 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-lime-500 focus:outline-none">
+                <input type="email" placeholder="Correo electrónico" class="w-full p-4 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-lime-500 focus:outline-none">
+                <textarea placeholder="Mensaje" class="w-full p-4 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-2 focus:ring-lime-500 focus:outline-none h-32"></textarea>
+                <button class="bg-purple-500 text-white px-8 py-4 rounded-lg hover:bg-purple-600 transition-all duration-300 neon-shadow">Enviar Mensaje</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto text-center px-4">
+            <p class="text-lg">&copy; 2025 CursosVibe. Todos los derechos reservados.</p>
+            <div class="mt-4 space-x-4">
+                <a href="#" class="hover:text-lime-400 transition-colors duration-200">Términos</a>
+                <a href="#" class="hover:text-lime-400 transition-colors duration-200">Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript para manejar menús desplegables y sidebar
+        const dropdowns = document.querySelectorAll('.dropdown');
+        dropdowns.forEach(dropdown => {
+            dropdown.addEventListener('click', () => {
+                const menu = dropdown.querySelector('.dropdown-menu');
+                menu.classList.toggle('hidden');
+            });
+        });
+
+        // Toggle sidebar on mobile
+        const toggleSidebar = document.getElementById('toggle-sidebar');
+        const sidebar = document.getElementById('sidebar');
+        toggleSidebar.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-hidden');
+        });
+    </script>
+</body>
+</html>
